@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}反馈详情 - 宿舍管理系统{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 50px auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="card-title">📄 反馈详情</h2>
+        <a href="{% url 'feedback_list' %}" class="btn btn-primary">返回列表</a>
+    </div>
+    
+    <div class="form-group">
+        <label>学生信息</label>
+        <p>姓名：{{ feedback.student.get_full_name }}</p>
+        <p>学号：{{ feedback.student.student_id }}</p>
+        <p>班级：{{ feedback.student.class_name }}</p>
+        <p>专业：{{ feedback.student.major }}</p>
+        <p>电话：{{ feedback.student.phone }}</p>
+    </div>
+    
+    <div class="form-group">
+        <label>反馈标题</label>
+        <p>{{ feedback.title }}</p>
+    </div>
+    
+    <div class="form-group">
+        <label>反馈内容</label>
+        <p>{{ feedback.content }}</p>
+    </div>
+    
+    {% if feedback.image %}
+        <div class="form-group">
+            <label>上传的图片</label>
+            <img src="{{ feedback.image.url }}" style="max-width: 300px; border-radius: 10px;">
+        </div>
+    {% endif %}
+    
+    <div class="form-group">
+        <label>当前状态</label>
+        <p>{{ feedback.get_status_display }}</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="status">更改状态</label>
+            <select name="status" id="status" class="form-control">
+                <option value="pending" {% if feedback.status == 'pending' %}selected{% endif %}>待处理</option>
+                <option value="processing" {% if feedback.status == 'processing' %}selected{% endif %}>处理中</option>
+                <option value="resolved" {% if feedback.status == 'resolved' %}selected{% endif %}>已解决</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="response">教师回复</label>
+            <textarea name="response" id="response" class="form-control" rows="5">{{ feedback.teacher_response }}</textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-success" style="width: 100%;">保存处理</button>
+    </form>
+</div>
+{% endblock %}

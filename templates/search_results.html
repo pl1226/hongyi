@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}搜索学生 - 宿舍管理系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">🔍 搜索学生</h2>
+    
+    <form method="get" class="search-box">
+        <input type="text" name="q" class="search-input" placeholder="输入学号、姓名、专业或班级搜索..." value="{{ query }}">
+        <button type="submit" class="btn btn-primary">搜索</button>
+    </form>
+    
+    {% if students %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>姓名</th>
+                    <th>学号</th>
+                    <th>班级</th>
+                    <th>专业</th>
+                    <th>宿舍信息</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td>{{ student.get_full_name }}</td>
+                        <td>{{ student.student_id }}</td>
+                        <td>{{ student.class_name }}</td>
+                        <td>{{ student.major }}</td>
+                        <td>
+                            {% if student.bed %}
+                                {{ student.bed.dormitory.building.name }} {{ student.bed.dormitory.room_number }} - {{ student.bed.bed_number }}号床
+                            {% else %}
+                                未分配宿舍
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'student_detail' student.id %}" class="btn btn-primary btn-sm">查看详情</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        {% if query %}
+            <p>没有找到匹配的学生</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

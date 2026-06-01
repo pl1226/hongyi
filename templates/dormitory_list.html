@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}宿舍列表 - 宿舍管理系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">🏢 宿舍列表</h2>
+    
+    <div class="dormitory-grid">
+        {% for dormitory in dormitories %}
+            <div class="student-card" onclick="location.href='{% url 'dormitory_detail' dormitory.id %}'">
+                <h3>{{ dormitory.building.name }} - {{ dormitory.room_number }}</h3>
+                <p>楼层：{{ dormitory.floor }}层</p>
+                <p>入住人数：{{ dormitory.get_residents_count }} / {{ dormitory.capacity }}</p>
+                <div style="margin-top: 10px;">
+                    <span class="btn btn-primary btn-sm">查看详情</span>
+                </div>
+            </div>
+        {% empty %}
+            <p>暂无宿舍信息</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

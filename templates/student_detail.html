@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.get_full_name }} - 个人详情{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 50px auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="card-title">👤 {{ dormitory.room_number|default:"" }} {{ student.get_full_name }} 个人详情</h2>
+        <a href="javascript:history.back()" class="btn btn-primary">返回</a>
+    </div>
+    
+    <div class="form-group">
+        <label>姓名</label>
+        <p>{{ student.get_full_name }}</p>
+    </div>
+    
+    <div class="form-group">
+        <label>班级</label>
+        <p>{{ student.class_name|default:"未设置" }}</p>
+    </div>
+    
+    <div class="form-group">
+        <label>专业</label>
+        <p>{{ student.major|default:"未设置" }}</p>
+    </div>
+    
+    <div class="form-group">
+        <label>学号</label>
+        <p>{{ student.student_id|default:"未设置" }}</p>
+    </div>
+    
+    <div class="form-group">
+        <label>电话</label>
+        <p>{{ student.phone|default:"未设置" }}</p>
+    </div>
+    
+    <div class="form-group">
+        <label>辅导员</label>
+        <p>{{ student.counselor|default:"未设置" }}</p>
+    </div>
+    
+    {% if dormitory %}
+        <div class="form-group">
+            <label>宿舍信息</label>
+            <p>{{ dormitory.building.name }} {{ dormitory.room_number }} - {{ bed_number }}号床</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}提交反馈 - 宿舍管理系统{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 50px auto;">
+    <h2 class="card-title">📝 提交反馈</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="title">标题</label>
+            <input type="text" name="title" id="title" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="content">反馈内容</label>
+            <textarea name="content" id="content" class="form-control" rows="5" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>上传图片</label>
+            <div class="image-upload" onclick="document.getElementById('image').click()">
+                <p>📸 点击这里上传图片</p>
+                <p style="font-size: 12px; color: #666;">支持拍照或从相册选择</p>
+                <input type="file" name="image" id="image" style="display: none;" accept="image/*" capture="camera">
+                <img id="imagePreview" class="image-preview" style="display: none;">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-success" style="width: 100%;">提交反馈</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('image').addEventListener('change', function(e) {
+    var file = e.target.files[0];
+    if (file) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var preview = document.getElementById('imagePreview');
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        }
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+{% endblock %}

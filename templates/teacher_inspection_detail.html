@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}查寝详情 - 宿舍管理系统{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 50px auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="card-title">📋 查寝详情</h2>
+        <div>
+            <a href="{% url 'teacher_inspection_list' %}" class="btn btn-primary">返回列表</a>
+        </div>
+    </div>
+    
+    <div class="card" style="background: #f8f9fa; margin-bottom: 20px;">
+        <h3 style="color: #2c3e50; margin-bottom: 15px;">基本信息</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div>
+                <strong>检查时间：</strong>
+                <p>{{ inspection.created_at|date:"Y年m月d日 H:i" }}</p>
+            </div>
+            
+            <div>
+                <strong>查寝结果：</strong>
+                <p>
+                    {% if inspection.result == 'present' %}
+                        <span style="color: green; font-weight: bold; font-size: 18px;">✅ 在寝室</span>
+                    {% else %}
+                        <span style="color: red; font-weight: bold; font-size: 18px;">❌ 未在寝室</span>
+                    {% endif %}
+                </p>
+            </div>
+            
+            <div>
+                <strong>宿舍：</strong>
+                <p>{{ inspection.dormitory.building.name }} {{ inspection.dormitory.room_number }}</p>
+            </div>
+            
+            <div>
+                <strong>检查人：</strong>
+                <p>{{ inspection.inspector.get_full_name }} (学生会)</p>
+            </div>
+            
+            <div>
+                <strong>备注：</strong>
+                <p>{{ inspection.remark|default:"无" }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card" style="background: #f8f9fa; margin-bottom: 20px;">
+        <h3 style="color: #2c3e50; margin-bottom: 15px;">学生信息</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div>
+                <strong>姓名：</strong>
+                <p>{{ inspection.student.get_full_name }}</p>
+            </div>
+            
+            <div>
+                <strong>学号：</strong>
+                <p>{{ inspection.student.student_id }}</p>
+            </div>
+            
+            <div>
+                <strong>班级：</strong>
+                <p>{{ inspection.student.class_name }}</p>
+            </div>
+            
+            <div>
+                <strong>专业：</strong>
+                <p>{{ inspection.student.major }}</p>
+            </div>
+            
+            <div>
+                <strong>电话：</strong>
+                <p>{{ inspection.student.phone }}</p>
+            </div>
+            
+            <div>
+                <strong>辅导员：</strong>
+                <p>{{ inspection.student.counselor|default:"未设置" }}</p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 15px;">
+            <a href="{% url 'student_detail' inspection.student.id %}" class="btn btn-primary btn-sm">
+                查看学生完整信息
+            </a>
+        </div>
+    </div>
+    
+    <!-- 教师评语表单 -->
+    <div class="card">
+        <h3 style="color: #2c3e50; margin-bottom: 15px;">教师评语</h3>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="comment">评语内容：</label>
+                <textarea name="comment" id="comment" class="form-control" rows="4" 
+                          placeholder="请输入对该查寝记录的评价或处理意见...">{{ inspection.teacher_comment }}</textarea>
+            </div>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <button type="submit" class="btn btn-success">💾 保存评语</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

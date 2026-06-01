@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ dormitory.room_number }} 全员信息{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="card-title">🏠 {{ dormitory.building.name }} {{ dormitory.room_number }} 全员信息</h2>
+        <a href="{% url 'dormitory_list' %}" class="btn btn-primary">返回列表</a>
+    </div>
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>床位号</th>
+                <th>姓名</th>
+                <th>学号</th>
+                <th>电话</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for resident in residents %}
+                <tr>
+                    <td>{{ resident.bed.bed_number }}号床</td>
+                    <td>{{ resident.student.get_full_name }}</td>
+                    <td>{{ resident.student.student_id }}</td>
+                    <td>{{ resident.student.phone }}</td>
+                    <td>
+                        <a href="{% url 'student_detail' resident.student.id %}" class="btn btn-primary btn-sm">查看详情</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center;">暂无舍友信息</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

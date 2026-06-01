@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}查寝汇总 - 宿舍管理系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">📊 查寝汇总（按宿舍）</h2>
+    
+    {% if dormitory_summaries %}
+        <div class="dormitory-grid">
+            {% for summary in dormitory_summaries %}
+                <div class="student-card" onclick="location.href='{% url 'dormitory_inspection_summary' summary.dormitory.id %}'">
+                    <h3>{{ summary.dormitory.building.name }} {{ summary.dormitory.room_number }}</h3>
+                    <p>最近查寝：{{ summary.latest_date|date:"m月d日 H:i" }}</p>
+                    <div style="display: flex; justify-content: space-around; margin-top: 10px;">
+                        <div>
+                            <span style="color: green; font-size: 20px;">✅ {{ summary.present_count }}</span>
+                            <p>在寝</p>
+                        </div>
+                        <div>
+                            <span style="color: red; font-size: 20px;">❌ {{ summary.absent_count }}</span>
+                            <p>未在寝</p>
+                        </div>
+                        <div>
+                            <span style="color: blue; font-size: 20px;">📊 {{ summary.total_count }}</span>
+                            <p>总计</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="btn btn-primary btn-sm">查看详情</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 40px;">
+            <p style="font-size: 18px; color: #666;">暂无查寝记录</p>
+        </div>
+    {% endif %}
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{% url 'teacher_inspection_list' %}" class="btn btn-primary">查看所有记录</a>
+    </div>
+</div>
+{% endblock %}

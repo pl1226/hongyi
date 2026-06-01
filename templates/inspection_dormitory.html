@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}查寝 - {{ dormitory.room_number }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">🔍 查寝：{{ dormitory.building.name }} {{ dormitory.room_number }}</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>床位号</th>
+                    <th>学生姓名</th>
+                    <th>学号</th>
+                    <th>查寝结果</th>
+                    <th>备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bed in beds %}
+                    <tr>
+                        <td>{{ bed.bed_number }}号床</td>
+                        <td>{{ bed.student.get_full_name|default:"空床位" }}</td>
+                        <td>{{ bed.student.student_id|default:"-" }}</td>
+                        <td>
+                            <select name="result_{{ bed.id }}" class="form-control">
+                                <option value="present">在寝室</option>
+                                <option value="absent">未在寝室</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" name="remark_{{ bed.id }}" class="form-control" placeholder="备注信息">
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div style="text-align: right; margin-top: 20px;">
+            <button type="submit" class="btn btn-success">提交查寝结果</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

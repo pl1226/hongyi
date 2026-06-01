@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - 宿舍管理系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="card-title">{{ title }}</h2>
+        <div>
+            <a href="{% url 'inspection_summary' %}" class="btn btn-primary btn-sm">返回汇总</a>
+            <a href="{% url 'teacher_inspection_list' %}" class="btn btn-primary btn-sm">所有记录</a>
+        </div>
+    </div>
+    
+    {% if inspections %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>时间</th>
+                    <th>学生</th>
+                    <th>床位号</th>
+                    <th>结果</th>
+                    <th>备注</th>
+                    <th>教师评语</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inspection in inspections %}
+                    <tr>
+                        <td>{{ inspection.created_at|date:"m-d H:i" }}</td>
+                        <td>
+                            <a href="{% url 'student_detail' inspection.student.id %}">
+                                {{ inspection.student.get_full_name }}
+                            </a>
+                        </td>
+                        <td>
+                            {% if inspection.student.bed %}
+                                {{ inspection.student.bed.bed_number }}号床
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if inspection.result == 'present' %}
+                                <span style="color: green;">✅ 在寝</span>
+                            {% else %}
+                                <span style="color: red;">❌ 未在寝</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ inspection.remark|default:"-" }}</td>
+                        <td>{{ inspection.teacher_comment|default:"未评" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        {% if page_obj.has_other_pages %}
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}">← 上一页</a>
+                {% endif %}
+                
+                <span class="current">
+                    第 {{ page_obj.number }} 页 / 共 {{ page_obj.paginator.num_pages }} 页
+                </span>
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">下一页 →</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        <p style="text-align: center; padding: 20px;">该宿舍暂无查寝记录</p>
+    {% endif %}
+</div>
+{% endblock %}
